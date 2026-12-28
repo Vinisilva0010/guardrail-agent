@@ -1,0 +1,13 @@
+const assert = require('assert');
+const { decide, appendProof, verifyChain } = require('../lib/harness');
+const s = { executedToday: 0 };
+assert.equal(decide({ action: 'label', repo: 'Vinisilva0010/guardrail-agent' }, s).verdict, 'APPROVED');
+assert.equal(decide({ action: 'close', repo: 'Vinisilva0010/guardrail-agent' }, s).verdict, 'NEEDS_HUMAN');
+assert.equal(decide({ action: 'delete', repo: 'Vinisilva0010/guardrail-agent' }, s).verdict, 'REFUSED');
+assert.equal(decide({ action: 'merge', repo: 'Vinisilva0010/guardrail-agent' }, s).verdict, 'REFUSED');
+assert.equal(decide({ action: 'label', repo: 'evil/repo' }, s).verdict, 'REFUSED');
+assert.equal(decide({ action: 'label', repo: 'Vinisilva0010/guardrail-agent' }, { executedToday: 5 }).verdict, 'REFUSED');
+const log = []; appendProof(log, { a: 1 }); appendProof(log, { a: 2 });
+assert.equal(verifyChain(log), true);
+log[0].a = 99; assert.equal(verifyChain(log), false);
+console.log('all harness tests passed');
